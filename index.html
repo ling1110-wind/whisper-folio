@@ -1,0 +1,1692 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#194752" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1e23" media="(prefers-color-scheme: dark)">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👤</text></svg>">
+  <title>赵恩瑞 · 个人主页 | 文艺追寻者</title>
+  <style>
+    /* ========== CSS Reset & Design Tokens ========== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* 主色：深海青 */
+      --primary-h: 190;
+      --primary-s: 55%;
+      --primary-l: 32%;
+      --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+      --primary-light: hsl(var(--primary-h), 50%, 48%);
+      --primary-dark: hsl(var(--primary-h), 60%, 20%);
+      --primary-soft: hsla(var(--primary-h), 40%, 55%, 0.12);
+      --primary-soft2: hsla(var(--primary-h), 45%, 60%, 0.22);
+      /* 辅色：暖陶红 */
+      --accent-h: 8;
+      --accent-s: 60%;
+      --accent-l: 48%;
+      --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+      --accent-light: hsl(var(--accent-h), 55%, 62%);
+      --accent-dark: hsl(var(--accent-h), 65%, 32%);
+      --accent-soft: hsla(var(--accent-h), 55%, 55%, 0.12);
+      --accent-soft2: hsla(var(--accent-h), 50%, 50%, 0.2);
+      /* 金色点缀 */
+      --gold-h: 42;
+      --gold-s: 70%;
+      --gold-l: 45%;
+      --gold: hsl(var(--gold-h), var(--gold-s), var(--gold-l));
+      --gold-light: hsl(var(--gold-h), 65%, 60%);
+      --gold-soft: hsla(var(--gold-h), 50%, 55%, 0.15);
+      /* 中性色 */
+      --neutral-0: #ffffff;
+      --neutral-50: #f7f6f4;
+      --neutral-100: #eeece8;
+      --neutral-200: #dcd8d2;
+      --neutral-300: #c4bfb8;
+      --neutral-400: #a39d95;
+      --neutral-500: #7d776f;
+      --neutral-600: #5c5650;
+      --neutral-700: #3e3a35;
+      --neutral-800: #24211e;
+      --neutral-900: #141210;
+      /* 语义化分配 */
+      --bg: var(--neutral-50);
+      --bg-alt: var(--neutral-100);
+      --surface: var(--neutral-0);
+      --surface-raised: #fdfdfc;
+      --surface-overlay: rgba(255,255,255,0.88);
+      --text: var(--neutral-800);
+      --text-secondary: var(--neutral-600);
+      --text-muted: var(--neutral-400);
+      --text-on-primary: #ffffff;
+      --text-on-accent: #ffffff;
+      --border: var(--neutral-200);
+      --border-light: var(--neutral-100);
+      --border-focus: var(--primary-light);
+      /* 阴影 */
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.03);
+      --shadow-sm: 0 2px 6px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+      --shadow-md: 0 8px 22px rgba(0,0,0,0.06), 0 3px 8px rgba(0,0,0,0.04);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.08), 0 6px 16px rgba(0,0,0,0.04);
+      --shadow-xl: 0 24px 52px rgba(0,0,0,0.1), 0 10px 24px rgba(0,0,0,0.06);
+      --shadow-2xl: 0 32px 68px rgba(0,0,0,0.12), 0 14px 32px rgba(0,0,0,0.07);
+      /* 圆角 */
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-xl: 34px;
+      --radius-full: 9999px;
+      /* 字体 */
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', sans-serif;
+      --font-serif: 'Georgia', 'Noto Serif SC', 'STSong', 'Songti SC', 'SimSun', 'Palatino', serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+      /* 动效 */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-fast: 0.18s ease;
+      --transition-base: 0.28s ease;
+      --transition-slow: 0.45s ease;
+      /* 导航 */
+      --nav-height: 70px;
+      --nav-blur: 20px;
+      /* 图案 */
+      --pattern-dots: radial-gradient(circle at 1.5px 1.5px, var(--neutral-300) 1px, transparent 1px);
+      /* 渐变 */
+      --gradient-hero: linear-gradient(155deg, #f3efe8 0%, #fdfcf9 25%, #f6f2eb 60%, #e8e3d8 100%);
+      --gradient-card: linear-gradient(140deg, #ffffff 0%, #f9f7f4 100%);
+      --gradient-primary: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      --gradient-accent: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    }
+
+    /* 深色模式覆盖 */
+    body.dark {
+      --bg: #121618;
+      --bg-alt: #1a2124;
+      --surface: #1d2629;
+      --surface-raised: #232d31;
+      --surface-overlay: rgba(29,38,41,0.9);
+      --text: #e5eaed;
+      --text-secondary: #bcc6ca;
+      --text-muted: #7d898f;
+      --text-on-primary: #0c1113;
+      --text-on-accent: #0c1113;
+      --border: #2c373b;
+      --border-light: #232d31;
+      --border-focus: var(--primary-light);
+      --shadow-xs: 0 1px 3px rgba(0,0,0,0.25);
+      --shadow-sm: 0 3px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 22px rgba(0,0,0,0.4);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.5);
+      --shadow-xl: 0 24px 52px rgba(0,0,0,0.55);
+      --shadow-2xl: 0 32px 68px rgba(0,0,0,0.6);
+      --pattern-dots: radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,0.06) 1px, transparent 1px);
+      --gradient-hero: linear-gradient(155deg, #151c20 0%, #1b2327 25%, #182023 60%, #12191c 100%);
+      --gradient-card: linear-gradient(140deg, #1f282c 0%, #1a2327 100%);
+      --gradient-primary: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+      --gradient-accent: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+    }
+
+    /* 减少动画 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* 主题过渡：切换时所有颜色变量平滑过渡 */
+    html, body, body::before, body::after {
+      transition: background-color 0.6s cubic-bezier(.4,0,.2,1),
+                  color 0.6s cubic-bezier(.4,0,.2,1),
+                  --primary-h 0.6s cubic-bezier(.4,0,.2,1),
+                  --primary-s 0.6s,
+                  --primary-l 0.6s,
+                  --accent-h 0.6s cubic-bezier(.4,0,.2,1),
+                  --accent-s 0.6s,
+                  --accent-l 0.6s,
+                  --gold-h 0.6s,
+                  --gold-s 0.6s,
+                  --gold-l 0.6s,
+                  --bg 0.6s cubic-bezier(.4,0,.2,1),
+                  --surface 0.6s,
+                  --border 0.6s,
+                  --text 0.6s;
+    }
+    @property --primary-h { syntax: '<number>'; inherits: true; initial-value: 190; }
+    @property --primary-s { syntax: '<percentage>'; inherits: true; initial-value: 55%; }
+    @property --primary-l { syntax: '<percentage>'; inherits: true; initial-value: 32%; }
+    @property --accent-h { syntax: '<number>'; inherits: true; initial-value: 8; }
+    @property --accent-s { syntax: '<percentage>'; inherits: true; initial-value: 60%; }
+    @property --accent-l { syntax: '<percentage>'; inherits: true; initial-value: 48%; }
+
+    /* ========== 四大自然主题 ========== */
+    /* 说明：为保证 hsl(var(--primary-h)…) 的结果在切换主题时被立即重算，
+       每个主题必须同时显式重写 --primary / --primary-light / --primary-dark / --*-soft 等所有派生色，
+       避免只改 hue 不改最终值的"假切换"。 */
+
+    /* 🌊 澎湃大海 Ocean (默认) */
+    :root[data-theme="ocean"], html[data-theme="ocean"] {
+      --primary-h: 190; --primary-s: 55%; --primary-l: 32%;
+      --primary: hsl(190, 55%, 32%);
+      --primary-light: hsl(190, 50%, 48%);
+      --primary-dark: hsl(190, 60%, 20%);
+      --primary-soft: hsla(190, 40%, 55%, 0.12);
+      --primary-soft2: hsla(190, 45%, 60%, 0.22);
+      --accent-h: 8; --accent-s: 60%; --accent-l: 48%;
+      --accent: hsl(8, 60%, 48%);
+      --accent-light: hsl(8, 55%, 62%);
+      --accent-dark: hsl(8, 65%, 32%);
+      --accent-soft: hsla(8, 55%, 55%, 0.12);
+      --accent-soft2: hsla(8, 50%, 50%, 0.2);
+      --gold-h: 42; --gold-s: 70%; --gold-l: 50%;
+      --gold: hsl(42, 70%, 50%); --gold-light: hsl(42, 70%, 62%); --gold-dark: hsl(42, 75%, 38%);
+      --hero-bg-mood: 155deg, #eef2f5 0%, #f6f9fb 35%, #e5eef2 70%, #dae6ec 100%;
+      --card-bg-mood: 140deg, #ffffff 0%, #f3f7fa 100%;
+      --halo-warm: radial-gradient(600px circle at var(--hw-x, 8%) var(--hw-y, 5%), rgba(255,190,130,0.18), transparent 60%);
+      --halo-cool: radial-gradient(700px circle at var(--hc-x, 88%) var(--hc-y, 35%), rgba(60,130,180,0.18), transparent 60%);
+    }
+    /* 🍁 枫树森林 Maple */
+    :root[data-theme="maple"], html[data-theme="maple"] {
+      --primary-h: 18; --primary-s: 62%; --primary-l: 38%;
+      --primary: hsl(18, 62%, 38%);
+      --primary-light: hsl(18, 52%, 52%);
+      --primary-dark: hsl(18, 68%, 24%);
+      --primary-soft: hsla(18, 55%, 55%, 0.14);
+      --primary-soft2: hsla(18, 60%, 58%, 0.24);
+      --accent-h: 125; --accent-s: 38%; --accent-l: 32%;
+      --accent: hsl(125, 38%, 32%);
+      --accent-light: hsl(125, 32%, 46%);
+      --accent-dark: hsl(125, 45%, 22%);
+      --accent-soft: hsla(125, 40%, 50%, 0.12);
+      --accent-soft2: hsla(125, 38%, 48%, 0.2);
+      --gold-h: 38; --gold-s: 75%; --gold-l: 52%;
+      --gold: hsl(38, 75%, 52%); --gold-light: hsl(38, 75%, 64%); --gold-dark: hsl(38, 80%, 40%);
+      --hero-bg-mood: 155deg, #f5e8d8 0%, #fbf3e6 35%, #f0dcc0 70%, #e6c9a2 100%;
+      --card-bg-mood: 140deg, #ffffff 0%, #fbf3e9 100%;
+      --halo-warm: radial-gradient(600px circle at var(--hw-x, 12%) var(--hw-y, 5%), rgba(220,120,60,0.22), transparent 60%);
+      --halo-cool: radial-gradient(700px circle at var(--hc-x, 85%) var(--hc-y, 35%), rgba(80,140,80,0.18), transparent 60%);
+    }
+    /* ⛰️ 巍峨高山 Mountain */
+    :root[data-theme="mountain"], html[data-theme="mountain"] {
+      --primary-h: 210; --primary-s: 28%; --primary-l: 38%;
+      --primary: hsl(210, 28%, 38%);
+      --primary-light: hsl(210, 22%, 54%);
+      --primary-dark: hsl(210, 32%, 24%);
+      --primary-soft: hsla(210, 26%, 55%, 0.14);
+      --primary-soft2: hsla(210, 30%, 58%, 0.24);
+      --accent-h: 28; --accent-s: 40%; --accent-l: 50%;
+      --accent: hsl(28, 40%, 50%);
+      --accent-light: hsl(28, 36%, 64%);
+      --accent-dark: hsl(28, 46%, 34%);
+      --accent-soft: hsla(28, 42%, 55%, 0.12);
+      --accent-soft2: hsla(28, 40%, 52%, 0.2);
+      --gold-h: 50; --gold-s: 35%; --gold-l: 65%;
+      --gold: hsl(50, 35%, 65%); --gold-light: hsl(50, 32%, 76%); --gold-dark: hsl(50, 40%, 50%);
+      --hero-bg-mood: 155deg, #e8ecef 0%, #f2f4f6 35%, #dde3e7 70%, #cfd6dc 100%;
+      --card-bg-mood: 140deg, #ffffff 0%, #f2f4f6 100%;
+      --halo-warm: radial-gradient(600px circle at var(--hw-x, 8%) var(--hw-y, 5%), rgba(180,160,130,0.18), transparent 60%);
+      --halo-cool: radial-gradient(700px circle at var(--hc-x, 90%) var(--hc-y, 30%), rgba(100,120,145,0.22), transparent 60%);
+    }
+    /* 🌙 幽谷静溪 Valley */
+    :root[data-theme="valley"], html[data-theme="valley"] {
+      --primary-h: 155; --primary-s: 38%; --primary-l: 30%;
+      --primary: hsl(155, 38%, 30%);
+      --primary-light: hsl(155, 32%, 46%);
+      --primary-dark: hsl(155, 44%, 18%);
+      --primary-soft: hsla(155, 36%, 55%, 0.14);
+      --primary-soft2: hsla(155, 40%, 58%, 0.24);
+      --accent-h: 290; --accent-s: 38%; --accent-l: 48%;
+      --accent: hsl(290, 38%, 48%);
+      --accent-light: hsl(290, 34%, 62%);
+      --accent-dark: hsl(290, 44%, 32%);
+      --accent-soft: hsla(290, 40%, 55%, 0.12);
+      --accent-soft2: hsla(290, 38%, 52%, 0.2);
+      --gold-h: 35; --gold-s: 50%; --gold-l: 62%;
+      --gold: hsl(35, 50%, 62%); --gold-light: hsl(35, 50%, 74%); --gold-dark: hsl(35, 55%, 48%);
+      --hero-bg-mood: 155deg, #e8efe9 0%, #f3f7f4 35%, #dde9df 70%, #ceddd2 100%;
+      --card-bg-mood: 140deg, #ffffff 0%, #f1f6f2 100%;
+      --halo-warm: radial-gradient(600px circle at var(--hw-x, 15%) var(--hw-y, 5%), rgba(200,180,220,0.20), transparent 60%);
+      --halo-cool: radial-gradient(700px circle at var(--hc-x, 85%) var(--hc-y, 35%), rgba(80,140,115,0.20), transparent 60%);
+    }
+
+    /* 深色模式下各主题的 hero/card 渐变重写（挂在 html[data-theme] body.dark 上，让变量被body孩子继承） */
+    html[data-theme="ocean"] body.dark, :root[data-theme="ocean"] body.dark { --hero-bg-mood: 155deg,#141d22 0%,#1a242a 40%,#151e23 70%,#10181c 100%; --card-bg-mood:140deg,#202a2f 0%,#1b2428 100%; --halo-warm: radial-gradient(600px circle at var(--hw-x, 8%) var(--hw-y, 5%), rgba(180,140,80,0.12), transparent 60%); --halo-cool: radial-gradient(700px circle at var(--hc-x, 88%) var(--hc-y, 35%), rgba(50,110,160,0.15), transparent 60%); }
+    html[data-theme="maple"] body.dark, :root[data-theme="maple"] body.dark { --hero-bg-mood: 155deg,#1f1815 0%,#281e18 40%,#201613 70%,#16100e 100%; --card-bg-mood:140deg,#2a211c 0%,#221915 100%; --halo-warm: radial-gradient(600px circle at var(--hw-x, 12%) var(--hw-y, 5%), rgba(200,90,40,0.14), transparent 60%); --halo-cool: radial-gradient(700px circle at var(--hc-x, 85%) var(--hc-y, 35%), rgba(60,110,70,0.12), transparent 60%); }
+    html[data-theme="mountain"] body.dark, :root[data-theme="mountain"] body.dark { --hero-bg-mood: 155deg,#191d21 0%,#1f2429 40%,#1a1e23 70%,#13171b 100%; --card-bg-mood:140deg,#242a30 0%,#1c2227 100%; --halo-warm: radial-gradient(600px circle at var(--hw-x, 8%) var(--hw-y, 5%), rgba(150,130,100,0.12), transparent 60%); --halo-cool: radial-gradient(700px circle at var(--hc-x, 90%) var(--hc-y, 30%), rgba(80,100,125,0.16), transparent 60%); }
+    html[data-theme="valley"] body.dark, :root[data-theme="valley"] body.dark { --hero-bg-mood: 155deg,#161e19 0%,#1b2620 40%,#16211b 70%,#111814 100%; --card-bg-mood:140deg,#212a24 0%,#1a241e 100%; --halo-warm: radial-gradient(600px circle at var(--hw-x, 15%) var(--hw-y, 5%), rgba(160,140,190,0.13), transparent 60%); --halo-cool: radial-gradient(700px circle at var(--hc-x, 85%) var(--hc-y, 35%), rgba(60,120,100,0.14), transparent 60%); }
+
+    /* 全局光晕背景（用于视差） */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      top: 0; left: 0; width: 100%; height: 100%;
+      will-change: transform;
+      transition: background 0.6s cubic-bezier(.4,0,.2,1);
+    }
+    body::before { background: var(--halo-warm); }
+    body::after { background: var(--halo-cool); }
+
+    /* hero/card 应用主题渐变 */
+    .hero { background: linear-gradient(var(--hero-bg-mood)); }
+    .stat-card, .card, .project-card, .skill-card, .cert-card { background: linear-gradient(var(--card-bg-mood)); }
+
+    /* ========== 入场动画（动画A） ========== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      will-change: opacity, transform;
+      transition: opacity 0.65s cubic-bezier(.16,1,.3,1), transform 0.65s cubic-bezier(.16,1,.3,1);
+    }
+    .fade-up.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* 章节图标摆动入场 */
+    .section-icon.in {
+      animation: swing-in 0.9s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes swing-in {
+      0% { opacity: 0; transform: rotate(-15deg) scale(0.7); }
+      60% { opacity: 1; transform: rotate(5deg) scale(1.05); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
+    }
+    /* 卡片悬停光晕 */
+    .card, .stat-card, .project-card, .skill-card, .cert-card {
+      position: relative;
+      isolation: isolate;
+    }
+    .card::after, .stat-card::after, .project-card::after, .skill-card::after, .cert-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.08), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .card:hover::after, .stat-card:hover::after, .project-card:hover::after, .skill-card:hover::after, .cert-card:hover::after {
+      opacity: 1;
+    }
+    /* 技能进度条填充动画 */
+    .skill-bar-fill {
+      width: 0 !important;
+      transition: width 1.2s cubic-bezier(.16,1,.3,1) !important;
+    }
+    .skill-bar-fill.fill {
+      width: var(--target, 70%) !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--pattern-dots);
+      background-size: 30px 30px;
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.35s, color 0.35s;
+      padding-top: var(--nav-height);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: hidden;
+      touch-action: manipulation;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      html { scroll-behavior: auto; }
+    }
+
+    /* 触控友好：交互元素最小44px热区 */
+    button, a, .cert-card, .tab-btn, .nav-link, .project-card, .theme-btn, .back-to-top {
+      min-height: 44px;
+      min-width: 44px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { text-decoration: none; touch-action: manipulation; }
+    button { touch-action: manipulation; border: none; background: none; cursor: pointer; font: inherit; color: inherit; }
+    label, input, textarea, select { min-height: 44px; font: inherit; }
+
+    /* 装饰光晕 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -280px;
+      right: -180px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      transition: opacity 0.5s;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -220px;
+      left: -130px;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, var(--primary-soft) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      transition: opacity 0.5s;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.3rem 0.9rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0.8rem 1.6rem 3rem; }
+    }
+
+    /* ========== 导航栏 ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 300;
+      background: var(--surface-overlay);
+      backdrop-filter: blur(var(--nav-blur));
+      -webkit-backdrop-filter: blur(var(--nav-blur));
+      border-bottom: 1px solid var(--border);
+      padding: 0 0.7rem;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    @media (min-width: 768px) {
+      .navbar { padding: 0 1.8rem; gap: 0.8rem; }
+    }
+    .navbar.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      font-family: var(--font-serif);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+    .nav-brand:hover { color: var(--primary); }
+
+    .nav-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-on-primary);
+      font-size: 1.15rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      transition: transform 0.3s var(--ease-out-back);
+    }
+    .nav-brand:hover .nav-avatar {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.1rem;
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      list-style: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      max-width: 55vw;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 520;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.55rem;
+      border-radius: var(--radius-full);
+      transition: all 0.22s;
+      white-space: nowrap;
+      position: relative;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .nav-links { gap: 0.15rem; flex-wrap: wrap; max-width: none; overflow: visible; }
+      .nav-links a { font-size: 0.88rem; padding: 0.45rem 0.9rem; }
+    }
+    .nav-links a:hover { color: var(--primary); background: var(--primary-soft); }
+    .nav-links a:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .nav-links a.active { color: var(--primary); background: var(--primary-soft2); font-weight: 620; }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.3rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) { .nav-actions { gap: 0.5rem; } }
+
+    /* ========== 按钮系统 ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 580;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+      user-select: none;
+    }
+    @media (min-width: 768px) { .btn { padding: 0.6rem 1.2rem; font-size: 0.92rem; } }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+    @media (min-width: 768px) { .btn-sm { padding: 0.45rem 1rem; font-size: 0.82rem; } }
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      transition: background 0.3s;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .btn:hover::after { background: rgba(0,0,0,0.04); }
+    body.dark .btn:hover::after { background: rgba(255,255,255,0.06); }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .btn-sm { padding: 0.35rem 0.8rem; font-size: 0.78rem; }
+    .btn-lg { padding: 0.65rem 1.5rem; font-size: 0.95rem; font-weight: 600; }
+    .btn-primary { background: var(--gradient-primary); color: var(--text-on-primary); border-color: transparent; font-weight: 620; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .btn-outline { background: transparent; border-color: var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: var(--text-on-primary); }
+    .btn-ghost { background: transparent; border-color: transparent; box-shadow: none; }
+    .btn-ghost:hover { background: var(--primary-soft); color: var(--primary); }
+
+    /* ========== 主题选择器 ========== */
+    .theme-picker { position: relative; }
+    .theme-picker-panel {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      min-width: 180px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 0.5rem;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(.16,1,.3,1);
+      transform-origin: top right;
+    }
+    .theme-picker-panel.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .theme-picker-title {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 620;
+      letter-spacing: 1px;
+      padding: 0.4rem 0.5rem 0.5rem;
+      text-transform: uppercase;
+    }
+    .theme-swatch {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 520;
+      color: var(--text);
+      transition: background 0.2s;
+      text-align: left;
+      min-height: 44px;
+    }
+    .theme-swatch:hover { background: var(--primary-soft); }
+    .theme-swatch.active { background: var(--primary-soft2); color: var(--primary-dark); font-weight: 620; }
+    body.dark .theme-swatch.active { color: var(--primary-light); }
+    .sw-preview {
+      width: 30px; height: 22px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .sw-label { display: flex; align-items: center; gap: 0.35rem; }
+    .sw-emoji { font-size: 1rem; }
+
+    /* ========== Hero ========== */
+    .hero {
+      background: var(--gradient-hero);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem 1.1rem;
+      margin: 0.8rem 0 1.5rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      border: 1px solid var(--border-light);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s;
+    }
+    @media (min-width: 768px) {
+      .hero {
+        border-radius: var(--radius-xl);
+        padding: 2.8rem 2.6rem;
+        margin: 1.4rem 0 2.5rem;
+        box-shadow: var(--shadow-xl);
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        gap: 2.4rem;
+      }
+    }
+    .hero:hover { box-shadow: var(--shadow-2xl); }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--accent-soft2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 20px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, var(--gold-soft) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .hero-content { position: relative; z-index: 2; flex: 1 1 100%; animation: fadeInUp 0.7s ease; }
+    @media (min-width: 768px) { .hero-content { flex: 1 1 400px; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-greeting { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2.2px; color: var(--accent); font-weight: 650; margin-bottom: 0.3rem; }
+    @media (min-width: 768px) { .hero-greeting { font-size: 0.8rem; letter-spacing: 2.8px; margin-bottom: 0.4rem; } }
+    .hero h1 { font-size: 2.1rem; font-weight: 730; letter-spacing: -0.3px; color: var(--text); font-family: var(--font-serif); line-height: 1.15; }
+    @media (min-width: 768px) { .hero h1 { font-size: 3.3rem; letter-spacing: -0.7px; } }
+    .hero h1 .accent-dot { color: var(--accent); }
+    .hero .subtitle { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.4rem; }
+    @media (min-width: 768px) { .hero .subtitle { font-size: 1.05rem; margin-bottom: 0.5rem; } }
+    .hero .tagline { color: var(--text-secondary); font-size: 0.95rem; margin: 0.6rem auto 1rem; max-width: 100%; line-height: 1.6; font-style: italic; border-left: none; padding-left: 0; }
+    @media (min-width: 768px) {
+      .hero .tagline { font-size: 1.1rem; margin: 0.8rem 0 1.4rem; max-width: 520px; border-left: 3px solid var(--accent); padding-left: 1rem; }
+    }
+    .badge-cluster { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1rem; justify-content: center; }
+    @media (min-width: 768px) { .badge-cluster { gap: 0.55rem; margin: 1.2rem 0 1.4rem; justify-content: flex-start; } }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 520;
+      border: 1.5px solid var(--border);
+      transition: all 0.22s;
+      white-space: nowrap;
+      box-shadow: var(--shadow-xs);
+    }
+    .badge:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .badge.primary-badge { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-light); font-weight: 620; }
+    .badge.accent-badge { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent-light); font-weight: 620; }
+    .badge.gold-badge { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-light); font-weight: 620; }
+    .hero-contact { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.3rem; justify-content: center; }
+    @media (min-width: 768px) { .hero-contact { gap: 0.7rem; margin-top: 0.5rem; justify-content: flex-start; } }
+    .hero-visual { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; animation: fadeInUp 0.9s ease; margin: 0 auto; }
+    @media (min-width: 768px) { .hero-visual { flex: 0 0 180px; margin: 0; } }
+    .hero-avatar-large {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.7rem; color: var(--text-on-primary);
+      box-shadow: var(--shadow-xl); font-family: var(--font-serif);
+      border: 4px solid var(--surface); transition: transform 0.4s var(--ease-out-back);
+    }
+    @media (min-width: 768px) {
+      .hero-avatar-large { width: 160px; height: 160px; font-size: 3.8rem; box-shadow: var(--shadow-2xl); border: 5px solid var(--surface); }
+    }
+    .hero-avatar-large:hover { transform: scale(1.06) rotate(2deg); }
+
+    /* ========== 亮点卡片 ========== */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin: 0.4rem 0 1.5rem;
+    }
+    @media (min-width: 481px) and (max-width: 850px) { /* no-op, 2列通用 */ }
+    @media (min-width: 851px) { .highlights-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0.6rem 0 2.5rem; } }
+    @media (max-width: 380px) { .highlights-grid { grid-template-columns: 1fr; } }
+    .stat-card {
+      background: var(--gradient-card); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 1rem 0.6rem;
+      box-shadow: var(--shadow-sm); text-align: center; transition: all 0.3s;
+      cursor: default; position: relative; overflow: hidden;
+    }
+    @media (min-width: 851px) {
+      .stat-card { border-radius: var(--radius-lg); padding: 1.5rem 1rem; }
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+    .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--gradient-primary); opacity: 0; transition: opacity 0.3s; }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-icon { font-size: 1.5rem; margin-bottom: 0.3rem; display: block; transition: transform 0.3s var(--ease-out-back); }
+    @media (min-width: 851px) { .stat-icon { font-size: 2rem; margin-bottom: 0.4rem; } }
+    .stat-number { font-size: 1.8rem; font-weight: 780; color: var(--primary); font-family: var(--font-serif); line-height: 1.1; }
+    @media (min-width: 851px) { .stat-number { font-size: 2.5rem; } }
+    .stat-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
+    @media (min-width: 851px) { .stat-label { font-size: 0.82rem; margin-top: 0.3rem; } }
+
+    /* ========== 章节标题 ========== */
+    .section-header {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin: 1.8rem 0 0.9rem; scroll-margin-top: calc(var(--nav-height) + 20px);
+    }
+    @media (min-width: 768px) {
+      .section-header { gap: 0.65rem; margin: 2.8rem 0 1.2rem; }
+    }
+    .section-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-md);
+      background: var(--primary-soft); display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; flex-shrink: 0; transition: transform 0.3s var(--ease-out-back);
+    }
+    @media (min-width: 768px) {
+      .section-icon { width: 46px; height: 46px; font-size: 1.4rem; border-radius: var(--radius-md); }
+    }
+    .section-header:hover .section-icon { transform: rotate(-5deg) scale(1.08); }
+    .section-title { font-size: 1.2rem; font-weight: 700; font-family: var(--font-serif); color: var(--text); flex: 0 0 auto; }
+    @media (min-width: 768px) { .section-title { font-size: 1.55rem; } }
+    .section-line { flex: 1; height: 2px; background: linear-gradient(to right, var(--border), transparent); border-radius: 1px; margin-left: 0.3rem; }
+    @media (min-width: 768px) { .section-line { margin-left: 0.5rem; } }
+
+    /* ========== Tabs ========== */
+    .tabs-container { margin: 0.15rem 0 1.2rem; }
+    @media (min-width: 768px) { .tabs-container { margin: 0.2rem 0 1.8rem; } }
+    .tab-nav {
+      display: flex; gap: 0.15rem; border-bottom: 2px solid var(--border-light);
+      margin-bottom: 1rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-nav::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) {
+      .tab-nav { gap: 0.25rem; margin-bottom: 1.6rem; flex-wrap: wrap; overflow: visible; }
+    }
+    .tab-btn {
+      background: transparent; border: none; padding: 0.55rem 0.85rem;
+      font-weight: 550; color: var(--text-muted); border-radius: var(--radius-full) var(--radius-full) 0 0;
+      cursor: pointer; transition: all 0.22s; font-size: 0.78rem; position: relative; font-family: inherit;
+      flex-shrink: 0;
+    }
+    @media (min-width: 768px) {
+      .tab-btn { padding: 0.7rem 1.5rem; font-size: 0.9rem; flex-shrink: 1; }
+    }
+    .tab-btn:hover { color: var(--primary); background: var(--primary-soft); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary); font-weight: 650; background: var(--surface);
+      border: 2px solid var(--border-light); border-bottom-color: var(--surface); margin-bottom: -2px;
+    }
+    body.dark .tab-btn[aria-selected="true"] { border-bottom-color: var(--surface); }
+    .tab-panel { display: none; animation: fadeSlideIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ========== 卡片 ========== */
+    .card {
+      background: var(--gradient-card); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 1rem 1.05rem; margin-bottom: 0.8rem;
+      box-shadow: var(--shadow-sm); transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .card { border-radius: var(--radius-lg); padding: 1.5rem 1.7rem; margin-bottom: 1rem; }
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .card.accent-left { border-left: 4px solid var(--accent); }
+    .card.primary-left { border-left: 4px solid var(--primary); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .card-title { font-weight: 680; font-size: 1rem; color: var(--text); }
+    @media (min-width: 768px) { .card-title { font-size: 1.08rem; } }
+    .card-subtitle { font-size: 0.8rem; color: var(--text-muted); }
+    @media (min-width: 768px) { .card-subtitle { font-size: 0.84rem; } }
+    .card-desc { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.55; }
+    @media (min-width: 768px) { .card-desc { font-size: 0.9rem; } }
+    .exp-images { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .exp-img { width: 180px; height: auto; border-radius: var(--radius-sm); border: 1px solid var(--border-light); cursor: zoom-in; transition: transform 0.2s; box-shadow: var(--shadow-sm); object-fit: cover; background: var(--bg-subtle); aspect-ratio: 9/19; }
+    .exp-img:hover { transform: translateY(-2px); }
+    .exp-img-ph { font-size: 0.8rem; color: var(--text-muted); padding: 0.5rem 0.8rem; background: var(--bg-subtle); border-radius: var(--radius-sm); border: 1px dashed var(--border-light); display: inline-block; }
+    @media (max-width: 640px) { .exp-img { width: 46%; max-width: 260px; aspect-ratio: 9/19; } }
+    /* 性能：减少离屏渲染工作 */
+    section { content-visibility: auto; contain-intrinsic-size: 1px 600px; }
+    img { content-visibility: auto; max-width: 100%; display: block; }
+    /* 减少重绘：动画仅用 transform/opacity */
+    .card, .cert-card, .project-card, .skill-card { will-change: transform; }
+    .card-desc ul { list-style: none; padding-left: 0; }
+    .card-desc li { padding-left: 1.3rem; position: relative; margin-bottom: 0.4rem; }
+    .card-desc li::before { content: '▸'; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+
+    /* ========== 时间线 ========== */
+    .timeline { position: relative; padding-left: 1.5rem; border-left: 2px solid var(--border); margin: 0.3rem 0 0.6rem 0.3rem; }
+    @media (min-width: 768px) { .timeline { padding-left: 2rem; margin: 0.3rem 0 0.6rem 0.5rem; } }
+    .timeline-item { position: relative; margin-bottom: 1.2rem; }
+    @media (min-width: 768px) { .timeline-item { margin-bottom: 1.6rem; } }
+    .timeline-dot {
+      position: absolute; left: -1.95rem; top: 0.4rem; width: 11px; height: 11px;
+      background: var(--primary); border-radius: 50%; border: 2px solid var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft); transition: transform 0.3s var(--ease-out-back);
+    }
+    @media (min-width: 768px) {
+      .timeline-dot { left: -2.45rem; width: 13px; height: 13px; border: 3px solid var(--surface); }
+    }
+    .timeline-item:hover .timeline-dot { transform: scale(1.4); }
+    .timeline-date { font-size: 0.75rem; color: var(--accent); font-weight: 650; margin-bottom: 0.2rem; }
+    @media (min-width: 768px) { .timeline-date { font-size: 0.78rem; } }
+
+    /* ========== 项目网格 ========== */
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+    @media (min-width: 640px) { .projects-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; } }
+    .project-card {
+      background: var(--gradient-card); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 1.1rem; box-shadow: var(--shadow-sm);
+      transition: all 0.3s; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    @media (min-width: 768px) {
+      .project-card { border-radius: var(--radius-lg); padding: 1.5rem; gap: 0.6rem; }
+    }
+    .project-card:hover { box-shadow: var(--shadow-xl); transform: translateY(-5px); }
+    .project-icon { font-size: 1.7rem; }
+    @media (min-width: 768px) { .project-icon { font-size: 2rem; } }
+    .project-name { font-weight: 680; font-size: 1rem; font-family: var(--font-serif); }
+    @media (min-width: 768px) { .project-name { font-size: 1.05rem; } }
+    .project-desc { color: var(--text-secondary); font-size: 0.82rem; }
+    @media (min-width: 768px) { .project-desc { font-size: 0.88rem; } }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .project-tech span { font-size: 0.68rem; background: var(--primary-soft); color: var(--primary-dark); padding: 0.18rem 0.55rem; border-radius: var(--radius-full); font-weight: 550; }
+    @media (min-width: 768px) { .project-tech span { font-size: 0.7rem; padding: 0.2rem 0.65rem; } }
+    .project-result { font-weight: 650; color: var(--accent); font-size: 0.82rem; }
+    @media (min-width: 768px) { .project-result { font-size: 0.85rem; } }
+
+    /* ========== 技能卡片 ========== */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; } }
+    .skill-card {
+      background: var(--gradient-card); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); padding: 0.85rem; display: flex; align-items: flex-start; gap: 0.6rem;
+      transition: all 0.28s;
+    }
+    .skill-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .skill-icon-wrap { width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+    @media (min-width: 768px) {
+      .skill-icon-wrap { width: 42px; height: 42px; font-size: 1.4rem; }
+    }
+    .skill-info { flex: 1; min-width: 0; }
+    .skill-name { font-weight: 630; font-size: 0.82rem; color: var(--text); margin-bottom: 0.2rem; }
+    @media (min-width: 768px) { .skill-name { font-size: 0.9rem; margin-bottom: 0.25rem; } }
+    .skill-tags { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.3rem; line-height: 1.3; }
+    @media (min-width: 768px) { .skill-tags { font-size: 0.75rem; margin-bottom: 0.35rem; } }
+    .skill-bar-bg { height: 4px; background: var(--border-light); border-radius: 10px; overflow: hidden; }
+    @media (min-width: 768px) { .skill-bar-bg { height: 5px; } }
+    .skill-bar-fill { height: 100%; border-radius: 10px; background: var(--gradient-primary); width: 0; transition: width 0.8s ease; }
+
+    /* ========== 页脚 ========== */
+    .footer {
+      text-align: center; color: var(--text-muted); margin-top: 2.5rem;
+      padding: 1.2rem 0.6rem; font-size: 0.76rem; border-top: 1px solid var(--border-light);
+    }
+    @media (min-width: 768px) {
+      .footer { margin-top: 3.5rem; padding: 1.8rem; font-size: 0.82rem; }
+    }
+    .footer-brand { font-family: var(--font-serif); font-weight: 650; color: var(--text); font-size: 0.95rem; }
+    @media (min-width: 768px) { .footer-brand { font-size: 1rem; } }
+
+    /* ========== 返回顶部 ========== */
+    #backToTop {
+      position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); right: calc(20px + env(safe-area-inset-right)); width: 44px; height: 44px;
+      border-radius: 50%; background: var(--gradient-primary); color: var(--text-on-primary);
+      border: none; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow-lg);
+      z-index: 250; transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transform: translateY(12px);
+    }
+    @media (min-width: 768px) {
+      #backToTop { bottom: 28px; right: 28px; width: 46px; height: 46px; font-size: 1.3rem; }
+    }
+    #backToTop.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    #backToTop:hover { transform: scale(1.1); }
+
+    /* ========== Toast ========== */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--surface); color: var(--text); padding: 0.65rem 1.6rem;
+      border-radius: var(--radius-full); box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      font-size: 0.84rem; font-weight: 550; z-index: 400; transition: transform 0.35s var(--ease-out-back);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ========== 证书展示 ========== */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    @media (min-width: 520px) {
+      .certs-grid { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+    }
+    @media (min-width: 900px) {
+      .certs-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.65rem; }
+    }
+    .cert-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.7rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+    @media (min-width: 768px) { .cert-card { padding: 0.7rem 0.9rem; gap: 0.6rem; } }
+    .cert-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--accent);
+    }
+    .cert-card-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    @media (min-width: 768px) { .cert-card-icon { font-size: 1.5rem; margin-top: 1px; } }
+    .cert-card-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    @media (min-width: 768px) { .cert-card-info { gap: 0.15rem; } }
+    .cert-card-name {
+      font-weight: 680;
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    @media (min-width: 768px) { .cert-card-name { font-size: 0.85rem; } }
+    .cert-card-org {
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 550;
+    }
+    @media (min-width: 768px) { .cert-card-org { font-size: 0.74rem; } }
+    .cert-card-meta {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    @media (min-width: 768px) {
+      .cert-card-meta { font-size: 0.7rem; gap: 0.6rem; }
+    }
+
+    /* 证书图片灯箱 */
+    .img-lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.88); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 0.6rem;
+    }
+    @media (min-width: 768px) { .img-lightbox { padding: 2rem; } }
+    .img-lightbox.show { display: flex; }
+    .img-lightbox img {
+      max-width: 96vw; max-height: 88vh;
+      border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+    @media (min-width: 768px) {
+      .img-lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 10px; }
+    }
+    .img-lightbox-close {
+      position: fixed; top: calc(0.7rem + env(safe-area-inset-top)); right: calc(0.7rem + env(safe-area-inset-right));
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; z-index: 10000;
+    }
+    @media (min-width: 768px) {
+      .img-lightbox-close { top: 1.2rem; right: 1.5rem; width: 42px; height: 42px; font-size: 1.3rem; }
+    }
+    .img-lightbox-close:hover { background: var(--accent); }
+
+    /* ========== 响应式 ========== */
+    /* （已采用移动优先：base样式=移动端；通过min-width断点放大到平板/桌面） */
+
+    /* ========== 打印 ========== */
+    @media print {
+      body { padding-top: 0; background: #fff; font-size: 12px; }
+      .navbar, #backToTop, .toast, .btn { display: none !important; }
+      .hero { box-shadow: none; border: 1px solid #ccc; }
+      .card, .stat-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+      a { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar" role="navigation" aria-label="主导航">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-avatar" aria-hidden="true">赵</div>
+      <span>赵恩瑞</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="active">首页</a>
+      <a href="#highlights">亮点</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#education">教育</a>
+      <a href="#awards">荣誉</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="themeToggle" aria-label="切换深色/浅色模式" title="深浅切换">🌙</button>
+      <div class="theme-picker" id="themePicker" aria-label="自然主题选择">
+        <button class="btn btn-ghost btn-sm theme-picker-btn" id="themePickerBtn" title="自然主题切换">🎨</button>
+        <div class="theme-picker-panel" id="themePickerPanel" role="menu">
+          <div class="theme-picker-title">自然主题</div>
+          <button class="theme-swatch" data-theme="ocean" role="menuitem" title="🌊 澎湃大海">
+            <span class="sw-preview" style="background:linear-gradient(135deg,#194752 0%, #2c6a76 50%, #b55b45 100%)"></span>
+            <span class="sw-label"><span class="sw-emoji">🌊</span>澎湃大海</span>
+          </button>
+          <button class="theme-swatch" data-theme="maple" role="menuitem" title="🍁 枫树森林">
+            <span class="sw-preview" style="background:linear-gradient(135deg,#a0471a 0%, #c9723a 50%, #3d7047 100%)"></span>
+            <span class="sw-label"><span class="sw-emoji">🍁</span>枫树森林</span>
+          </button>
+          <button class="theme-swatch" data-theme="mountain" role="menuitem" title="⛰️ 巍峨高山">
+            <span class="sw-preview" style="background:linear-gradient(135deg,#3f4f60 0%, #8592a0 50%, #9a774e 100%)"></span>
+            <span class="sw-label"><span class="sw-emoji">⛰️</span>巍峨高山</span>
+          </button>
+          <button class="theme-swatch" data-theme="valley" role="menuitem" title="🌙 幽谷静溪">
+            <span class="sw-preview" style="background:linear-gradient(135deg,#2f5d4a 0%, #6a967e 50%, #7f66a1 100%)"></span>
+            <span class="sw-label"><span class="sw-emoji">🌙</span>幽谷静溪</span>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="printBtn" aria-label="打印简历">🖨️ 打印</button>
+    </div>
+  </nav>
+
+  <main class="container" id="mainContent"></main>
+
+  <button id="backToTop" aria-label="返回顶部">↑</button>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <!-- 证书图片灯箱 -->
+  <div class="img-lightbox" id="imgLightbox">
+    <button class="img-lightbox-close" id="imgLightboxClose">✕</button>
+    <img id="imgLightboxImg" src="" alt="证书图片">
+  </div>
+
+  <footer class="footer">
+    <div class="footer-brand">赵恩瑞 · Enrui Zhao</div>
+    <p>慢热但长情的文艺追寻者 · 在羽毛球与铁片之间寻找节奏与力量</p>
+    <p style="margin-top:0.3rem;">© 2026 更新 · <a href="#hero" style="color:var(--primary);">返回顶部</a></p>
+  </footer>
+
+  <script>
+    (function() {
+      // ==================== 简历数据 ====================
+      const resume = {
+        name: "赵恩瑞",
+        nameEn: "Enrui Zhao",
+        greeting: "你好，我是",
+        titles: ["中北大学", "特种能源技术与工程", "AI工程师", "Prompt / 微调 / 智能体", "文艺追寻者", "羽毛球爱好者", "铁片达人"],
+        tagline: "慢热但长情的文艺追寻者。信奉朋友间的坦诚，也珍视骨子里的好胜——它让我始终向上。在羽毛球与铁片之间，寻找生活的节奏与力量。",
+        contact: {
+          phone: "184-3576-1054",
+          email: "2656788237@qq.com",
+          wechat: "[微信号]",
+          city: "中国·太原",
+          birthYear: "2007"
+        },
+        highlights: [
+          { icon: "🏆", number: "15张", label: "AI工程师认证证书" },
+          { icon: "⚗️", number: "[数字]", label: "实验/项目经历" },
+          { icon: "�", number: "[数字]", label: "羽毛球相关亮点" },
+          { icon: "📖", number: "[数字]", label: "文艺创作亮点" }
+        ],
+        skillCategories: [
+          { icon: "🤖", name: "Prompt工程", level: 92, tags: "提示词设计 · 角色设定 · 思维链CoT · 少样本学习" },
+          { icon: "🧠", name: "大模型微调", level: 85, tags: "LoRA · QLoRA · SFT · 数据集构建 · 训练策略" },
+          { icon: "🕹️", name: "智能体开发", level: 88, tags: "Agent框架 · 工具调用 · 多轮对话 · 任务编排" },
+          { icon: "📊", name: "AI+数据分析", level: 82, tags: "Python · Pandas · 数据可视化 · AI辅助洞察" },
+          { icon: "⌨️", name: "AI+编程", level: 80, tags: "代码生成 · 调试辅助 · 最佳实践 · 效率提升" },
+          { icon: "🎓", name: "AI训练师", level: 86, tags: "初/高级双证 · 数据标注 · RLHF · 模型评估" },
+          { icon: "🏸", name: "羽毛球", level: 85, tags: "对抗训练 · 网前技术 · 后场杀球 · 战术意识" },
+          { icon: "🏊", name: "游泳", level: 75, tags: "自由泳 · 蛙泳 · 耐力训练 · 水感控制" }
+        ],
+        experienceTabs: {
+          "🔬 学术科研": [
+            {
+              role: "[专业学习/实验项目角色]",
+              org: "[学校/实验室/课题组]",
+              date: "[开始时间] – [结束时间]",
+              highlights: [
+                "[描述1：专业课程学习、实验经历等]",
+                "[描述2：参与的科研项目、学术实践等]",
+                "[描述3：工程思维与动手能力的成长]"
+              ]
+            }
+          ],
+          "🏸 羽毛球经历": [
+            {
+              role: "[羽毛球相关角色/身份]",
+              org: "[俱乐部/球队/组织名称]",
+              date: "[开始时间] – [结束时间]",
+              highlights: [
+                "[描述1：训练经历、比赛成绩等]",
+                "[描述2：团队角色、难忘瞬间等]",
+                "[描述3：从羽毛球中获得的成长与感悟]"
+              ]
+            }
+          ],
+          "🎵 铁片/音乐经历": [
+            {
+              role: "[铁片/音乐相关角色]",
+              org: "[乐团/组织/演出平台]",
+              date: "[开始时间] – [结束时间]",
+              highlights: [
+                "[描述1：学习历程、技巧突破等]",
+                "[描述2：演出经历、合作体验等]",
+                "[描述3：音乐对生活态度的影响]"
+              ]
+            }
+          ],
+          "💻 星辰科技 · 社会实践": [
+            {
+              role: "销售 / 装机工程师",
+              org: "星辰二手科技",
+              date: "2026.07 – 2026.08",
+              highlights: [
+                "线上学习 DIY 台式机配置、硬件参数、装机流程与销售沟通技巧",
+                "参与系统培训后上岗，负责客户咨询、配置推荐与订单跟进",
+                "成功售出一台高端 DIY 主机：5600X + 微星B550 + 3070显卡，售价 ¥4800（定金 ¥960）"
+              ],
+              images: ["certs/exp-xingchen-sale-1.jpg"]
+            }
+          ]
+        },
+        projects: [
+          {
+            icon: "⚗️",
+            name: "[能源/化学相关实验项目]",
+            tech: ["实验设计", "仪器操作", "数据分析", "安全规范"],
+            result: "[项目成果/报告/获奖]",
+            desc: "[项目简介：课题背景、实验过程、你的贡献、最终结论]"
+          },
+          {
+            icon: "🏸",
+            name: "[羽毛球相关项目/赛事]",
+            tech: ["团队协作", "战术分析", "体能训练", "心理素质"],
+            result: "[成绩/收获]",
+            desc: "[项目简介：参赛背景、你的角色、比赛过程、最终收获]"
+          },
+          {
+            icon: "🎵",
+            name: "[铁片/音乐相关项目/演出]",
+            tech: ["节奏把控", "团队配合", "舞台表现", "情感表达"],
+            result: "[演出成果/反响]",
+            desc: "[项目简介：演出背景、你的角色、排练故事、演出体验]"
+          }
+        ],
+        education: {
+          school: "[学校名称]",
+          degree: "特种能源技术与工程 · 本科在读",
+          period: "[开始时间] – [结束时间]",
+          details: [
+            "[学业表现/排名，专业课程学习情况]",
+            "[实验/科研经历，与能源、化学、工程相关的实践]",
+            "[校园活动/社团经历，文艺运动与工科学习的平衡]"
+          ]
+        },
+        certificates: [
+          { name: "Prompt工程师认证", org: "科大讯飞 · AI大学堂", date: "2026.07", expiry: "2028.07.31", id: "XFPROMPT704806", img: "certs/cert-01-prompt-iflytek.png" },
+          { name: "人工智能训练师 · 初级", org: "达摩院 · 阿里云智能服务事业部", date: "2026.07.16", expiry: "2027.07.16", id: "AIT260716102043000154", img: "certs/cert-02-ait-junior.png" },
+          { name: "人工智能训练师 · 高级", org: "达摩院 · 阿里云智能服务事业部", date: "2026.07.16", expiry: "2027.07.16", id: "AIT260716121130000161", img: "certs/cert-03-ait-senior.jpg" },
+          { name: "微调工程师认证", org: "科大讯飞 · AI大学堂", date: "2026.07", expiry: "2028.07.31", id: "XFTUNING739738", img: "certs/cert-04-finetune-iflytek.png" },
+          { name: "智能体工程师认证", org: "科大讯飞 · AI大学堂", date: "2026.07", expiry: "2028.07.31", id: "XFAGENT918557", img: "certs/cert-05-agent-iflytek.png" },
+          { name: "Prompt Engineer", org: "Datawhale × 讯飞星火", date: "2026.07", expiry: "-", id: "DWPE040219", img: "certs/cert-06-prompt-datawhale..png" },
+          { name: "LLM Engineer", org: "Datawhale × 趋动云 × HAAI", date: "2026.07", expiry: "-", id: "DWLLME0007234", img: "certs/cert-07-llm-datawhale.png" },
+          { name: "Fine-tuning Engineer", org: "Datawhale × 科大讯飞 × 讯飞星辰", date: "2026.07", expiry: "-", id: "DWFT010553", img: "certs/cert-08-finetune-datawhale.png" },
+          { name: "Agent Engineer", org: "Datawhale × 蚂蚁集团 × 百宝箱", date: "2026.07", expiry: "-", id: "DWAA010976", img: "certs/cert-09-agent-ant.png" },
+          { name: "AI+数据分析能力认证", org: "Datawhale × 商汤 × 小浣熊家族", date: "2026.07.30", expiry: "-", id: "AIANALYSIS06809", img: "certs/cert-10-dataanalysis.png" },
+          { name: "Agent Engineer", org: "ModelScope 魔搭社区 × Datawhale", date: "2026.07", expiry: "-", id: "DWAE023509", img: "certs/cert-11-agent-modelscope.png" },
+          { name: "大模型开发工程师", org: "浪潮信息 × Datawhale", date: "2026.07", expiry: "-", id: "-", img: "certs/cert-12-llm-dev-inspur.png" },
+          { name: "AI+编程能力认证", org: "Datawhale × 豆包MarsCode", date: "2026.07.30", expiry: "-", id: "AICODING08553", img: "certs/cert-13-aicoding.png" },
+          { name: "AI Masterclass 参与证书", org: "ITC International Training Centre", date: "2026.07.30", expiry: "-", id: "190067261", img: "certs/cert-14-itc-ai-masterclass.png" },
+          { name: "AI4S Cup - Python 基础能力认证", org: "北京科学智能研究院 · 深势科技", date: "2026.08.05", expiry: "-", id: "AI4SCUP_GB01002154", img: "certs/cert-15-python-ai4s.png" }
+        ],
+        awards: [
+          { name: "Prompt工程师认证 · 科大讯飞AI大学堂", note: "证书编号 XFPROMPT704806 · 有效期至2028.07" },
+          { name: "微调工程师认证 · 科大讯飞AI大学堂", note: "证书编号 XFTUNING739738 · 有效期至2028.07" },
+          { name: "智能体工程师认证 · 科大讯飞AI大学堂", note: "证书编号 XFAGENT918557 · 有效期至2028.07" },
+          { name: "人工智能训练师（初级+高级）· 达摩院阿里云", note: "2026.07.16 双证 · 有效期至2027.07" },
+          { name: "Prompt / LLM / Fine-tuning / Agent Engineer · Datawhale系列", note: "2026.07 共4张专业认证 · 蚂蚁/讯飞/趋动云联合颁发" },
+          { name: "AI+数据分析 & AI+编程能力双认证", note: "Datawhale × 商汤 × 豆包MarsCode · 2026.07.30" },
+          { name: "Agent Engineer · ModelScope魔搭社区", note: "与Datawhale联合认证" },
+          { name: "大模型开发工程师 · 浪潮信息×Datawhale", note: "LLM Development Engineer" },
+          { name: "AI Masterclass 参与证书 · ITC国际培训中心", note: "2026.07.30 · 证书编号 190067261" },
+          { name: "AI4S Cup - Python 基础能力认证 · 深势科技", note: "2026.08.05 · 证书编号 AI4SCUP_GB01002154" }
+        ],
+        traits: [
+          "慢热但长情：对人对事都需要时间沉淀，但一旦认定便会全心投入、长久相伴",
+          "坦诚待人：信奉朋友间的真诚与坦率，相信真实是一切关系的基石",
+          "骨子里的好胜：不是争强斗狠，而是对自己有要求，不愿将就，这份好胜心推着我始终向上",
+          "在羽毛球与铁片之间寻找平衡：一动一静，一个在球场上挥洒汗水，一个在节奏中感受力量，共同构成我的生活节奏"
+        ]
+      };
+
+      // ==================== DOM 元素 ====================
+      const body = document.body;
+      const main = document.getElementById('mainContent');
+      const navbar = document.getElementById('navbar');
+      const themeBtn = document.getElementById('themeToggle');
+      const printBtn = document.getElementById('printBtn');
+      const backBtn = document.getElementById('backToTop');
+      const toast = document.getElementById('toast');
+
+      let toastTimer;
+      function showToast(msg) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toast.textContent = msg;
+        toast.classList.add('show');
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      }
+
+      // ==================== 构建 DOM ====================
+      function buildPage() {
+        let html = '';
+
+        // Hero
+        html += `
+        <section id="hero" class="hero">
+          <div class="hero-content">
+            <div class="hero-greeting">${resume.greeting}</div>
+            <h1>${resume.name} <span style="font-weight:400;font-size:0.55em;color:var(--text-muted);">${resume.nameEn}</span></h1>
+            <p class="subtitle">${resume.titles.join(' · ')}</p>
+            <p class="tagline">${resume.tagline}</p>
+            <div class="badge-cluster">
+              <span class="badge primary-badge">📍 ${resume.contact.city}</span>
+              <span class="badge accent-badge">🎂 ${resume.contact.birthYear}年生</span>
+              <span class="badge">📞 ${resume.contact.phone}</span>
+              <span class="badge gold-badge">📧 ${resume.contact.email}</span>
+            </div>
+            <div class="hero-contact">
+              <button class="btn btn-primary" id="copyEmailBtn">📋 复制邮箱</button>
+              <button class="btn btn-outline" id="copyWechatBtn">💬 复制微信</button>
+            </div>
+          </div>
+          <div class="hero-visual"><div class="hero-avatar-large">赵</div></div>
+        </section>`;
+
+        // 亮点
+        html += `<section id="highlights"><div class="highlights-grid">`;
+        resume.highlights.forEach(h => html += `<div class="stat-card"><span class="stat-icon">${h.icon}</span><div class="stat-number">${h.number}</div><div class="stat-label">${h.label}</div></div>`);
+        html += `</div></section>`;
+
+        // 经历 Tabs
+        html += `<section id="experience"><div class="section-header"><div class="section-icon">📌</div><h2 class="section-title">经历</h2><div class="section-line"></div></div><div class="tabs-container"><div class="tab-nav" id="expTabNav"></div><div id="expTabPanels"></div></div></section>`;
+
+        // 项目
+        html += `<section id="projects"><div class="section-header"><div class="section-icon">🗂️</div><h2 class="section-title">项目作品</h2><div class="section-line"></div></div><div class="projects-grid" id="projectsGrid"></div></section>`;
+
+        // 技能
+        html += `<section id="skills"><div class="section-header"><div class="section-icon">🧰</div><h2 class="section-title">技能矩阵</h2><div class="section-line"></div></div><div class="skills-grid" id="skillsGrid"></div></section>`;
+
+        // 证书
+        // （证书卡片已整合到下方"获奖与证书摘要"模块中）
+
+        // 教育
+        html += `<section id="education"><div class="section-header"><div class="section-icon">🎓</div><h2 class="section-title">教育背景</h2><div class="section-line"></div></div><div class="card primary-left" id="educationCard"></div></section>`;
+
+        // 获奖
+        html += `<section id="awards"><div class="section-header"><div class="section-icon">🏅</div><h2 class="section-title">获奖与证书摘要（共${resume.certificates.length}张）</h2><div class="section-line"></div></div><div class="certs-grid" id="certsGrid"></div><div class="card accent-left" id="awardsCard" style="margin-top:2rem;"></div></section>`;
+
+        // 特质
+        html += `<section id="traits"><div class="section-header"><div class="section-icon">✨</div><h2 class="section-title">个人特质</h2><div class="section-line"></div></div><div class="card" id="traitsCard"></div></section>`;
+
+        main.innerHTML = html;
+
+        // 填充经历Tabs
+        const expNav = document.getElementById('expTabNav');
+        const expPanels = document.getElementById('expTabPanels');
+        const expKeys = Object.keys(resume.experienceTabs);
+        expKeys.forEach((key, idx) => {
+          const tabId = `exp-tab-${idx}`;
+          const panelId = `exp-panel-${idx}`;
+          expNav.innerHTML += `<button class="tab-btn" id="${tabId}" role="tab" aria-selected="${idx===0?'true':'false'}" aria-controls="${panelId}" data-panel="${panelId}">${key}</button>`;
+          const items = resume.experienceTabs[key];
+          let panelHtml = `<div class="tab-panel ${idx===0?'active':''}" id="${panelId}" role="tabpanel"><div class="timeline">`;
+          items.forEach(item => {
+            let imgHtml = '';
+            if (item.images && item.images.length) {
+              imgHtml = `<div class="exp-images">${item.images.map(src=>`<img class="exp-img" src="${src}" alt="${item.org} 佐证图" loading="lazy" decoding="async" width="180" height="380" onerror="this.style.display='none';let p=document.createElement('span');p.className='exp-img-ph';p.innerHTML='📎 图片占位：'+this.src;this.parentNode.appendChild(p)">`).join('')}</div>`;
+            }
+            panelHtml += `<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">${item.date}</div><div class="card" style="margin-bottom:0;"><div class="card-header"><span class="card-title">${item.role}</span><span class="card-subtitle">${item.org}</span></div><div class="card-desc"><ul>${item.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>${imgHtml}</div></div></div>`;
+          });
+          panelHtml += `</div></div>`;
+          expPanels.innerHTML += panelHtml;
+        });
+
+        // 填充项目
+        document.getElementById('projectsGrid').innerHTML = resume.projects.map(p => `
+          <div class="project-card">
+            <div class="project-icon">${p.icon}</div>
+            <div class="project-name">${p.name}</div>
+            <p class="project-desc">${p.desc}</p>
+            <div class="project-tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
+            <div class="project-result">🏆 ${p.result}</div>
+          </div>`).join('');
+
+        // 填充技能
+        document.getElementById('skillsGrid').innerHTML = resume.skillCategories.map(s => `
+          <div class="skill-card">
+            <div class="skill-icon-wrap">${s.icon}</div>
+            <div class="skill-info">
+              <div class="skill-name">${s.name}</div>
+              <div class="skill-tags">${s.tags}</div>
+              <div class="skill-bar-bg"><div class="skill-bar-fill" style="--target:${s.level}%"></div></div>
+            </div>
+          </div>`).join('');
+
+        // 填充证书（紧凑卡片，在"获奖与证书摘要"模块内）
+        const certIcons = ['🤖','🧠','🕹️','⚙️','💻','🎓','📝','🔧','🦾','📊','🏗️','🚀','⌨️','🌐','🐍'];
+        document.getElementById('certsGrid').innerHTML = resume.certificates.map((c, idx) => `
+          <div class="cert-card" data-idx="${idx}">
+            <span class="cert-card-icon">${certIcons[idx] || '📜'}</span>
+            <div class="cert-card-info">
+              <div class="cert-card-name">${c.name}</div>
+              <div class="cert-card-org">${c.org}</div>
+              <div class="cert-card-meta">
+                <span>🗓️ ${c.date}</span>
+                ${c.expiry !== '-' ? `<span>⏳ ${c.expiry}</span>` : '<span>✅ 长期</span>'}
+                ${c.id !== '-' ? `<span>#${c.id.slice(-6)}</span>` : ''}
+              </div>
+            </div>
+          </div>`).join('');
+
+        // 教育
+        document.getElementById('educationCard').innerHTML = `
+          <div class="card-header"><span class="card-title">${resume.education.school}</span><span class="card-subtitle">${resume.education.period}</span></div>
+          <p style="font-weight:620;">${resume.education.degree}</p>
+          <div class="card-desc" style="margin-top:0.5rem;"><ul>${resume.education.details.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;
+
+        // 获奖
+        document.getElementById('awardsCard').innerHTML = `<h3 style="font-size:0.95rem;color:var(--accent);margin-bottom:0.6rem;font-weight:700;">📋 证书摘要</h3><div class="card-desc"><ul>${resume.awards.map(a=>`<li><strong>${a.name}</strong>${a.note?' — '+a.note:''}</li>`).join('')}</ul></div>`;
+
+        // 特质
+        document.getElementById('traitsCard').innerHTML = `<div class="card-desc"><ul>${resume.traits.map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+
+        bindEvents();
+      }
+
+      function bindEvents() {
+        // Tab 切换
+        document.querySelectorAll('.tab-nav').forEach(nav => {
+          nav.addEventListener('click', e => {
+            const btn = e.target.closest('.tab-btn');
+            if (!btn) return;
+            const panelId = btn.dataset.panel;
+            nav.querySelectorAll('.tab-btn').forEach(b => { b.setAttribute('aria-selected','false'); });
+            btn.setAttribute('aria-selected','true');
+            nav.nextElementSibling.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+          });
+        });
+
+        // 复制邮箱
+        document.getElementById('copyEmailBtn')?.addEventListener('click', () => {
+          navigator.clipboard?.writeText(resume.contact.email).then(() => showToast('✅ 邮箱已复制'));
+        });
+        document.getElementById('copyWechatBtn')?.addEventListener('click', () => {
+          navigator.clipboard?.writeText(resume.contact.wechat).then(() => showToast('✅ 微信已复制'));
+        });
+
+        // 导航高亮
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', function() {
+          document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active'));
+          this.classList.add('active');
+        }));
+
+        // 滚动监听
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 20);
+          backBtn.classList.toggle('visible', window.scrollY > 500);
+          const sections = document.querySelectorAll('section[id]');
+          let current = '';
+          sections.forEach(s => { if (window.scrollY >= s.offsetTop - 150) current = s.id; });
+          document.querySelectorAll('.nav-links a').forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === `#${current}`) a.classList.add('active');
+          });
+        });
+        window.dispatchEvent(new Event('scroll'));
+
+        // ========== 证书图片灯箱 ==========
+        const imgLightbox = document.getElementById('imgLightbox');
+        const imgLightboxImg = document.getElementById('imgLightboxImg');
+        document.querySelectorAll('.cert-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = parseInt(card.dataset.idx, 10);
+            const c = resume.certificates[idx];
+            imgLightboxImg.src = c.img;
+            imgLightboxImg.alt = c.name;
+            imgLightboxImg.onerror = function() {
+              this.onerror = null;
+              this.src = '';
+              this.alt = '图片未找到: ' + c.img;
+              this.style.display = 'none';
+              let ph = document.getElementById('lightboxPlaceholder');
+              if (!ph) {
+                ph = document.createElement('div');
+                ph.id = 'lightboxPlaceholder';
+                ph.style.cssText = 'color:#ccc;text-align:center;font-size:1.1rem;line-height:1.8;';
+                this.parentNode.appendChild(ph);
+              }
+              ph.innerHTML = '📜 图片未找到<br><span style="font-size:0.85rem;opacity:0.7;">请将证书图片放入<br>' + c.img + '</span>';
+            };
+            imgLightboxImg.style.display = 'block';
+            const ph = document.getElementById('lightboxPlaceholder');
+            if (ph) { ph.remove(); }
+            imgLightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+        document.getElementById('imgLightboxClose').addEventListener('click', () => {
+          imgLightbox.classList.remove('show');
+          document.body.style.overflow = '';
+        });
+        imgLightbox.addEventListener('click', e => {
+          if (e.target === imgLightbox) {
+            imgLightbox.classList.remove('show');
+            document.body.style.overflow = '';
+          }
+        });
+        document.addEventListener('keydown', e => {
+          if (!imgLightbox.classList.contains('show')) return;
+          if (e.key === 'Escape') {
+            imgLightbox.classList.remove('show');
+            document.body.style.overflow = '';
+          }
+        });
+
+        // 经历佐证图片也支持灯箱
+        document.querySelectorAll('.exp-img').forEach(img => {
+          img.addEventListener('click', () => {
+            imgLightboxImg.onerror = null;
+            imgLightboxImg.src = img.src;
+            imgLightboxImg.alt = img.alt || '经历图片';
+            imgLightboxImg.style.display = 'block';
+            const ph = document.getElementById('lightboxPlaceholder');
+            if (ph) { ph.remove(); }
+            imgLightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+      }
+
+      // ==================== 主题系统（深浅+自然） ====================
+      const THEME_LIST = ['ocean','maple','mountain','valley'];
+      const themePickerBtn = document.getElementById('themePickerBtn');
+      const themePickerPanel = document.getElementById('themePickerPanel');
+
+      function setThemePalette(themeName) {
+        if (!THEME_LIST.includes(themeName)) themeName = 'ocean';
+        // 挂在 <html> (:root) 上，CSS 的 --primary-h 合成 --primary: hsl(...) 才能生效
+        document.documentElement.setAttribute('data-theme', themeName);
+        localStorage.setItem('palette', themeName);
+        // 高亮当前
+        document.querySelectorAll('.theme-swatch').forEach(sw => {
+          sw.classList.toggle('active', sw.dataset.theme === themeName);
+        });
+      }
+
+      // 主题面板开关
+      function closeThemePanel() { themePickerPanel.classList.remove('show'); }
+      themePickerBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        themePickerPanel.classList.toggle('show');
+      });
+      document.addEventListener('click', e => {
+        if (!themePickerPanel.contains(e.target) && e.target !== themePickerBtn) closeThemePanel();
+      });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemePanel(); });
+
+      // 4个自然主题按钮
+      document.querySelectorAll('.theme-swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          setThemePalette(sw.dataset.theme);
+          closeThemePanel();
+        });
+      });
+
+      // 深浅切换
+      function syncDarkIcon() {
+        const isDark = body.classList.contains('dark');
+        themeBtn.innerHTML = isDark ? '☀️' : '🌙';
+        themeBtn.title = isDark ? '切换浅色' : '切换深色';
+      }
+      themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const isDark = body.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        syncDarkIcon();
+      });
+
+      printBtn.addEventListener('click', () => window.print());
+      backBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+      // ==================== 入场动画 / 技能填充 / 摆动图标 ====================
+      function setupRevealAnimations() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          document.querySelectorAll('.fade-up').forEach(el => el.classList.add('in'));
+          document.querySelectorAll('.skill-bar-fill').forEach(el => el.classList.add('fill'));
+          document.querySelectorAll('.section-icon').forEach(el => el.classList.add('in'));
+          return;
+        }
+
+        // 给可动画元素添加 fade-up 类（第一次初始化后 DOM 已构建）
+        document.querySelectorAll('.stat-card, .card, .project-card, .skill-card, .cert-card, .hero, .tab-panel > .card, .awards-summary, .about-points > li').forEach((el, i) => {
+          if (!el.classList.contains('fade-up')) el.classList.add('fade-up');
+          el.style.transitionDelay = (Math.min(i % 8, 6) * 55) + 'ms';
+        });
+
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            if (el.classList.contains('fade-up')) el.classList.add('in');
+            if (el.classList.contains('section-icon')) el.classList.add('in');
+            // 技能条：找到子技能条
+            if (el.classList.contains('skill-card')) {
+              const bar = el.querySelector('.skill-bar-fill');
+              if (bar) bar.classList.add('fill');
+            }
+            // 技能网格容器：子卡片可能还没触发
+            io.unobserve(el);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.fade-up, .section-icon, .skill-card').forEach(el => io.observe(el));
+      }
+
+      // ==================== 视差乙：背景光晕 + Hero 视差 ====================
+      function setupParallax() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        if (reduced || coarse) return;
+
+        let ticking = false;
+        const HALO_RATE = 0.3;
+
+        function updateParallax() {
+          const y = window.scrollY;
+          const vh = window.innerHeight || 1;
+          // 光晕：0.3x 反向移动（transform 不触发重排）
+          const warmY = - y * HALO_RATE;
+          const coolY = y * HALO_RATE;
+          document.body.style.setProperty('--hw-y', `calc(5% + ${warmY}px)`);
+          document.body.style.setProperty('--hc-y', `calc(35% + ${coolY}px)`);
+          // 水平方向：视口宽
+          const tilt = Math.sin(y / 1200) * 3;
+          document.body.style.setProperty('--hw-x', `calc(8% + ${-tilt}%)`);
+          document.body.style.setProperty('--hc-x', `calc(88% + ${tilt}%)`);
+          ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        }, { passive: true });
+
+        updateParallax();
+      }
+
+      // ==================== 卡片悬停光晕（鼠标位置） ====================
+      function setupCardGlow() {
+        const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        if (coarse) return; // 触屏不启用
+        const cards = document.querySelectorAll('.card, .stat-card, .project-card, .skill-card, .cert-card');
+        cards.forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            card.style.setProperty('--mx', x + '%');
+            card.style.setProperty('--my', y + '%');
+          });
+        });
+      }
+
+      // 初始化
+      const savedPalette = localStorage.getItem('palette') || 'ocean';
+      setThemePalette(savedPalette);
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        body.classList.add('dark');
+      }
+      syncDarkIcon();
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) {
+          body.classList.toggle('dark', e.matches);
+          syncDarkIcon();
+        }
+      });
+
+      buildPage();
+      // DOM 构建完成后再跑动画/视差/悬停光晕
+      setupRevealAnimations();
+      setupParallax();
+      setupCardGlow();
+      console.log('✨ 个人简历网站已就绪');
+    })();
+  </script>
+</body>
+</html>
+```
